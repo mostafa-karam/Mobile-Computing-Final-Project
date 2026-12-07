@@ -143,9 +143,9 @@ Select your Firebase project and target platforms (`android`, `web`, `windows` a
 `flutterfire configure` will automatically:
 - Generate `lib/firebase_options.dart` with your real `DefaultFirebaseOptions`.
 - Download `android/app/google-services.json` (excluded from Git via `.gitignore`).
-- Configure the Google Services Gradle plugin in `android/app/build.gradle.kts` and `android/settings.gradle.kts`.
+- Configure the Google Services Gradle plugin in `android/app/build.gradle.kts` and `android/settings.gradle.kts` (already pre-wired conditionally when `google-services.json` is present, with `minSdk >= 23`).
 
-> **Important:** After `flutterfire configure` generates the new `lib/firebase_options.dart`, verify `lib/services/firebase_bootstrap.dart` calls `DefaultFirebaseOptions.currentPlatform`. Note that the placeholder `DefaultFirebaseOptions.isConfigured` check in `firebase_bootstrap.dart` should be updated (or removed) once the generated `DefaultFirebaseOptions` class replaces the placeholder `lib/firebase_options.dart`.
+> **Zero manual Dart edits needed:** `FirebaseBootstrap.initialize()` in `lib/services/firebase_bootstrap.dart` automatically detects the generated `DefaultFirebaseOptions.currentPlatform` as soon as `flutterfire configure` replaces the placeholder `lib/firebase_options.dart`.
 
 ---
 

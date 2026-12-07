@@ -3,8 +3,9 @@ import 'package:flutter/foundation.dart';
 
 import '../firebase_options.dart';
 
-/// Initializes Firebase safely without crashing when `firebase_options.dart`
-/// has not yet been populated by `flutterfire configure`.
+/// Initializes Firebase safely without crashing when `lib/firebase_options.dart`
+/// still contains the credential-free placeholder before `flutterfire configure`
+/// has been executed.
 class FirebaseBootstrap {
   FirebaseBootstrap._();
 
@@ -15,13 +16,6 @@ class FirebaseBootstrap {
   static String? get initError => _initError;
 
   static Future<bool> initialize() async {
-    if (!DefaultFirebaseOptions.isConfigured) {
-      _initialized = false;
-      _initError =
-          'Firebase project credentials are not configured yet. Run "flutterfire configure" (see docs/FIREBASE_SETUP.md).';
-      return false;
-    }
-
     try {
       if (Firebase.apps.isEmpty) {
         await Firebase.initializeApp(
@@ -31,6 +25,11 @@ class FirebaseBootstrap {
       _initialized = true;
       _initError = null;
       return true;
+    } on StateError catch (e) {
+      // Expected when placeholder DefaultFirebaseOptions is still in place.
+      _initialized = false;
+      _initError = e.message;
+      return false;
     } catch (e, stack) {
       debugPrint('Firebase initialization failed: $e\n$stack');
       _initialized = false;

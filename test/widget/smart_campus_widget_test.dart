@@ -137,6 +137,24 @@ void main() {
   });
 
   testWidgets(
+      'CampusAvatar falls back to user initials when network image fails to load',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: CampusAvatar(
+            photoUrl: 'https://invalid.example.invalid/broken-avatar.png',
+            initials: 'MK',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('MK'), findsOneWidget);
+  });
+
+  testWidgets(
       'Login screen validates navigation to Registration and Offline Schedule',
       (tester) async {
     configureMobileViewport(tester);

@@ -135,8 +135,8 @@ flutter test -r expanded
 
 **Observed Results (2026-12-07):**
 - `flutter analyze`: **0 issues found**.
-- `flutter test`: **23 / 23 tests passed** (19 unit tests covering validators, Firebase Auth error mapping, model serialization, real Hive persistence across box reopen, SharedPreferences theme persistence, Open-Meteo JSON parsing, HTTP 500 & `SocketException` handling + 4 widget tests covering avatar initials fallback, form validation & navigation, full CRUD/profile/theme flow, and `2.0x` font scaling without overflow).
-- `flutter build windows --debug`: **Succeeded** (`build\windows\x64\runner\Debug\smart_campus.exe`).
+- `flutter test`: **25 / 25 tests passed** (20 unit tests covering validators, Firebase Auth error mapping, model serialization, real Hive persistence across box reopen, simulated airplane-mode zero-network CRUD, SharedPreferences theme persistence, Open-Meteo JSON parsing, HTTP 500 & `SocketException` handling + 5 widget tests covering avatar initials fallback on empty and broken URLs, form validation & navigation, full CRUD/profile/theme flow, and `2.0x` font scaling without overflow).
+- `flutter build windows --debug`: **Succeeded** (`build\windows\x64\runner\Debug\smart_campus.exe`; local `build/` cleaned afterward to conserve disk space).
 - `flutter test integration_test/screenshot_capture_test.dart -d windows`: **1 / 1 passed** (captured all 10 live screenshots).
 
 See [`docs/DEMONSTRATION_GUIDE.md`](docs/DEMONSTRATION_GUIDE.md) for the step-by-step airplane-mode verification procedure.

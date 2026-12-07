@@ -18,7 +18,7 @@ Last Updated: 2026-12-07
 - [x] Phase 4: Offline Class Schedule (`ScheduleService` with Hive `ScheduleItemAdapter` CRUD, sorting, today filter) and `PreferencesService` (`SharedPreferences` theme persistence across restarts).
 - [x] Phase 5: Live Open-Meteo REST API (`WeatherService` with `package:http`, `WeatherInfo`/`DailyForecast`, loading/error/retry handling).
 - [x] Phase 6: All 8 functional screens (`Login`, `Register`, `Dashboard`, `Schedule`, `Announcements`, `Campus Info`, `Profile`, `Settings`) + adaptive `MainShellScreen` and reusable widgets.
-- [x] Phase 7: Automated static analysis (`flutter analyze`: 0 issues) and 23 unit & widget tests (`flutter test -r expanded`: 23/23 passed), plus Windows native debug build (`smart_campus.exe`).
+- [x] Phase 7: Automated static analysis (`flutter analyze`: 0 issues) and 25 unit & widget tests (`flutter test -r expanded`: 25/25 passed), plus Windows native debug build (`smart_campus.exe`).
 - [x] Phase 8: Captured 10 live mobile-viewport screenshots under `docs/screenshots/` via Windows integration driver (`1/1` passed), plus `README.md`, `docs/Smart_Campus_Final_Project_Report.md`, `docs/Smart_Campus_Final_Project_Report.docx`, and `docs/DEMONSTRATION_GUIDE.md`.
 
 ## Remaining Manual Actions (User Google Account / Host Android SDK)
@@ -27,7 +27,7 @@ Last Updated: 2026-12-07
 
 ## Commands Executed & Observed Results
 - `flutter analyze` → `No issues found!`
-- `flutter test -r expanded` → `23/23 passed` (19 unit tests + 4 widget tests)
-- `flutter build windows --debug` → `Built build\windows\x64\runner\Debug\smart_campus.exe`
+- `flutter test -r expanded` → `25/25 passed` (20 unit tests + 5 widget tests)
+- `flutter build windows --debug` → `Built build\windows\x64\runner\Debug\smart_campus.exe` (cleaned afterward to preserve M: disk space)
 - `flutter test integration_test/screenshot_capture_test.dart -d windows` → `1/1 passed` (10 PNG screenshots saved in `docs/screenshots/`)
 - `flutter build apk --debug` → Failed due to missing Android SDK (`No Android SDK found. Try setting the ANDROID_HOME environment variable.`)

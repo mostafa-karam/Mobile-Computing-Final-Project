@@ -7,6 +7,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smart_campus/services/preferences_service.dart';
 import 'package:smart_campus/services/schedule_service.dart';
 
+class _OfflineHttpOverrides extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) {
+    throw const SocketException('Network disabled (airplane mode simulation)');
+  }
+}
+
 void main() {
   group('Offline ScheduleService (Hive persistence & CRUD)', () {
     late Directory tempDir;
@@ -88,6 +95,34 @@ void main() {
       expect(
         persisted.firstWhere((c) => c.id == morning.id).room,
         'Smart Lab 5',
+      );
+    });
+
+    test('operates 100% offline when all network HTTP connections are blocked',
+        () async {
+      await HttpOverrides.runZoned(
+        () async {
+          final created = await service.addClass(
+            courseName: 'Operating Systems',
+            day: 'Tuesday',
+            time: '11:30 AM',
+            room: 'Lab 3',
+          );
+          expect(service.getAllClasses().length, 1);
+
+          await service.updateClass(created.copyWith(room: 'Hall 202'));
+          expect(service.getAllClasses().first.room, 'Hall 202');
+
+          await Hive.close();
+          final offlineRestartService = ScheduleService();
+          await offlineRestartService.init(customDirectory: tempDir.path);
+          expect(offlineRestartService.getAllClasses().single.room, 'Hall 202');
+
+          await offlineRestartService.deleteClass(created.id);
+          expect(offlineRestartService.getAllClasses(), isEmpty);
+        },
+        createHttpClient: (_) =>
+            _OfflineHttpOverrides().createHttpClient(null),
       );
     });
   });

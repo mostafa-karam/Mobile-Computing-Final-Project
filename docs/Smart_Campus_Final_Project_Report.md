@@ -168,7 +168,7 @@ Testing combined automated unit tests, automated widget tests, static analysis, 
 | Check / Suite | Command | Result | Details |
 |---|---|---|---|
 | Static Analysis | `flutter analyze` | **PASS** | `No issues found!` |
-| Unit & Widget Tests | `flutter test -r expanded` | **PASS (23/23)** | 19 unit tests + 4 widget tests passed; 0 failures, 0 skipped |
+| Unit & Widget Tests | `flutter test -r expanded` | **PASS (25/25)** | 20 unit tests + 5 widget tests passed; 0 failures, 0 skipped |
 | Windows Debug Build | `flutter build windows --debug` | **PASS** | Built `build\windows\x64\runner\Debug\smart_campus.exe` |
 | Live Integration Capture | `flutter test integration_test/screenshot_capture_test.dart -d windows` | **PASS (1/1)** | Captured all 10 screenshots including live `17°C • Partly Cloudy` Open-Meteo data |
 | Android Debug APK | `flutter build apk --debug` | **BLOCKED (Host Env)** | Failed with `No Android SDK found. Try setting the ANDROID_HOME environment variable.` |
@@ -185,7 +185,7 @@ Testing combined automated unit tests, automated widget tests, static analysis, 
    - *Solution*: Tested real disk-backed Hive persistence across box close/reopen in standard `test()` unit tests (`hive_schedule_and_prefs_test.dart`) and injected an in-memory `ScheduleService` subclass into widget tests to verify UI CRUD without `FakeAsync` deadlocks.
 3. **Zero-Credential Firebase Safety & Local Preview**:
    - *Challenge*: Committing Firebase credentials to a public GitHub repository violates security best practices, yet evaluators and screenshot drivers need to run the app cleanly before linking a personal Firebase project.
-   - *Solution*: Shipped a credential-free `lib/firebase_options.dart` template (`isConfigured = false`) guarded by `FirebaseBootstrap.initialize()`, clearly presenting a Local Preview Mode option and standalone Offline Schedule access until `flutterfire configure` is run.
+   - *Solution*: Shipped a credential-free `lib/firebase_options.dart` template guarded by `FirebaseBootstrap.initialize()`, clearly presenting a Local Preview Mode option and standalone Offline Schedule access until `flutterfire configure` replaces `lib/firebase_options.dart` automatically.
 
 ---
 
@@ -210,4 +210,4 @@ All screenshots below were captured from the live running Smart Campus Flutter a
 
 ## 17. Conclusion
 
-The **Smart Campus App** successfully fulfills all six mandatory requirements of the Mobile Computing Final Project: a responsive 8-screen Material 3 Flutter UI, Firebase Authentication with persistent sessions and friendly error handling, Cloud Firestore user profiles (`users/{uid}`) with URL/initials fallback, real-time Firebase Realtime Database announcements with admin write protection, a 100% offline Hive class schedule verified across restarts alongside SharedPreferences theme persistence, and live Open-Meteo REST weather integration. All 23 unit and widget tests pass with zero analyzer warnings, and full setup, testing, and demonstration documentation is provided for university evaluation.
+The **Smart Campus App** successfully fulfills all six mandatory requirements of the Mobile Computing Final Project: a responsive 8-screen Material 3 Flutter UI, Firebase Authentication with persistent sessions and friendly error handling, Cloud Firestore user profiles (`users/{uid}`) with URL/initials fallback, real-time Firebase Realtime Database announcements with admin write protection, a 100% offline Hive class schedule verified across restarts alongside SharedPreferences theme persistence, and live Open-Meteo REST weather integration. All 25 unit and widget tests pass with zero analyzer warnings, and full setup, testing, and demonstration documentation is provided for university evaluation.
