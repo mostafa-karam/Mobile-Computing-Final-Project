@@ -1,4 +1,4 @@
-# Smart Campus App
+# Smart Campus App | Mobile Computing | Final Project
 
 A university **Smart Campus** mobile and multi-platform application built with **Flutter** and **Dart** for the Mobile Computing Final Project. It combines Firebase cloud services, 100% offline local persistence via Hive and SharedPreferences, and live campus weather from the Open-Meteo public REST API in a responsive Material 3 interface.
 
@@ -100,15 +100,12 @@ lib/
    flutter pub get
    ```
 2. **Configure Firebase** (required for live Auth, Firestore, and Realtime Database):
-   Follow [`docs/FIREBASE_SETUP.md`](docs/FIREBASE_SETUP.md) and run:
-   ```bash
-   firebase login
-   flutterfire configure
-   ```
-   *(If you have not linked a Firebase project yet, the app launches cleanly and offers **Local Preview Mode** plus direct access to the **Offline Class Schedule** and live **Open-Meteo Weather**.)*
+   - Copy `firebase_env.example.json` to `firebase_env.json` (gitignored) and fill in your Firebase Web/Android keys (or run `flutterfire configure` locally).
+   - Follow [`docs/FIREBASE_SETUP.md`](docs/FIREBASE_SETUP.md) for Firestore/RTDB rules setup.
+   *(If `firebase_env.json` is not supplied at run time, the app launches cleanly and offers **Local Preview Mode** plus direct access to the **Offline Class Schedule** and live **Open-Meteo Weather**.)*
 3. **Run the app:**
    ```bash
-   flutter run
+   flutter run -d chrome --dart-define-from-file=firebase_env.json
    ```
 
 ---
@@ -136,8 +133,8 @@ flutter test -r expanded
 **Observed Results (2026-12-07):**
 - `flutter analyze`: **0 issues found**.
 - `flutter test`: **25 / 25 tests passed** (20 unit tests covering validators, Firebase Auth error mapping, model serialization, real Hive persistence across box reopen, simulated airplane-mode zero-network CRUD, SharedPreferences theme persistence, Open-Meteo JSON parsing, HTTP 500 & `SocketException` handling + 5 widget tests covering avatar initials fallback on empty and broken URLs, form validation & navigation, full CRUD/profile/theme flow, and `2.0x` font scaling without overflow).
-- `flutter build windows --debug`: **Succeeded** (`build\windows\x64\runner\Debug\smart_campus.exe`; local `build/` cleaned afterward to conserve disk space).
-- `flutter test integration_test/screenshot_capture_test.dart -d windows`: **1 / 1 passed** (captured all 10 live screenshots).
+- `flutter build web --release`: **Succeeded** (`build\web`, linked to Firebase project `smart-campus-mk26`).
+- `flutter test tool/capture_screenshots_test.dart -r expanded`: **1 / 1 passed** (captured all 10 live screenshots with Firebase linked and live Open-Meteo weather).
 
 See [`docs/DEMONSTRATION_GUIDE.md`](docs/DEMONSTRATION_GUIDE.md) for the step-by-step airplane-mode verification procedure.
 

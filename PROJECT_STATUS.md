@@ -1,6 +1,6 @@
 # Smart Campus App — Project Status
 
-Last Updated: 2026-12-07
+Last Updated: 2026-12-08
 
 ## Environment Inspection
 - **Flutter SDK**: 3.47.8 (stable)
@@ -21,13 +21,19 @@ Last Updated: 2026-12-07
 - [x] Phase 7: Automated static analysis (`flutter analyze`: 0 issues) and 25 unit & widget tests (`flutter test -r expanded`: 25/25 passed), plus Windows native debug build (`smart_campus.exe`).
 - [x] Phase 8: Captured 10 live mobile-viewport screenshots under `docs/screenshots/` via Windows integration driver (`1/1` passed), plus `README.md`, `docs/Smart_Campus_Final_Project_Report.md`, `docs/Smart_Campus_Final_Project_Report.docx`, and `docs/DEMONSTRATION_GUIDE.md`.
 
-## Remaining Manual Actions (User Google Account / Host Android SDK)
-1. **Link Firebase Project**: Run `firebase login` and `flutterfire configure` using your Google account (see `docs/FIREBASE_SETUP.md`), and publish `firestore.rules` and `database.rules.json` in Firebase Console.
-2. **Android APK Build**: Android SDK is not installed on the current host (`No Android SDK found. Try setting the ANDROID_HOME environment variable.`). Install Android Studio / Android SDK on your demo machine and run `flutter build apk --debug`.
+## Remaining Manual Actions
+- **Android APK Build**: Android SDK is not installed on the current host (`No Android SDK found. Try setting the ANDROID_HOME environment variable.`). Install Android Studio / Android SDK on your demo machine and run `flutter build apk --debug`.
 
 ## Commands Executed & Observed Results
 - `flutter analyze` → `No issues found!`
 - `flutter test -r expanded` → `25/25 passed` (20 unit tests + 5 widget tests)
-- `flutter build windows --debug` → `Built build\windows\x64\runner\Debug\smart_campus.exe` (cleaned afterward to preserve M: disk space)
-- `flutter test integration_test/screenshot_capture_test.dart -d windows` → `1/1 passed` (10 PNG screenshots saved in `docs/screenshots/`)
+- `flutter build web --release` → `Built build\web` (with `smart-campus-mk26` linked)
+- `flutter test tool/capture_screenshots_test.dart -r expanded` → `1/1 passed` (re-captured all 10 live PNG screenshots with Firebase linked and live `18°C • Partly Cloudy` Open-Meteo weather)
+- `npx -y firebase-tools@latest deploy --only database --project smart-campus-mk26` → `database: rules for database smart-campus-mk26-default-rtdb released successfully`
 - `flutter build apk --debug` → Failed due to missing Android SDK (`No Android SDK found. Try setting the ANDROID_HOME environment variable.`)
+
+## Firebase Configuration Status
+- **Project**: `smart-campus-mk26` (keys stored locally in gitignored `firebase_env.json` and `android/app/google-services.json`; `lib/firebase_options.dart` reads via `--dart-define-from-file=firebase_env.json` with zero API keys committed to Git).
+- **Authentication**: Email/Password provider enabled (`+ Auth providers enabled: email/password`).
+- **Cloud Firestore**: `(default)` database created and `firestore.rules` + `firestore.indexes.json` deployed.
+- **Realtime Database**: `smart-campus-mk26-default-rtdb` (`https://smart-campus-mk26-default-rtdb.firebaseio.com`, `us-central1`, `ACTIVE`), `database.rules.json` deployed, and 3 initial campus announcements seeded under `/announcements`.

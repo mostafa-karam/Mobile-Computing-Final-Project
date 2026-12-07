@@ -58,3 +58,4 @@ service-account*.json
 key.properties
 .env
 *.pem
+firebase_env.json

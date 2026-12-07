@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smart_campus/app/app.dart';
 import 'package:smart_campus/services/announcements_service.dart';
 import 'package:smart_campus/services/auth_service.dart';
+import 'package:smart_campus/services/firebase_bootstrap.dart';
 import 'package:smart_campus/services/preferences_service.dart';
 import 'package:smart_campus/services/schedule_service.dart';
 import 'package:smart_campus/services/user_profile_service.dart';
@@ -44,6 +45,9 @@ void main() {
 
   testWidgets('Capture live screenshots of all Smart Campus screens',
       (tester) async {
+    final isFirebaseReady = await FirebaseBootstrap.initialize();
+    expect(isFirebaseReady, isTrue);
+
     final tempDir = await Directory.systemTemp.createTemp('sc_screenshots_');
     SharedPreferences.setMockInitialValues({});
     final prefs = PreferencesService();
@@ -87,7 +91,7 @@ void main() {
       userProfileService: PreviewUserProfileService(),
       announcementsService: PreviewAnnouncementsService(),
       weatherService: WeatherService(),
-      isFirebaseReady: false,
+      isFirebaseReady: isFirebaseReady,
       initialThemeMode: ThemeMode.light,
     );
 
@@ -111,22 +115,28 @@ void main() {
     );
     await tester.pumpAndSettle(const Duration(seconds: 3));
 
-    // 1. Login screen
+    // 1. Login screen (Firebase linked)
     await _captureBoundary(boundaryKey, screenshotDir, '01_login.png');
 
-    // 2. Registration screen
+    // 2. Registration screen (Firebase linked)
     final createAccount = find.text('Create an account');
     await tester.ensureVisible(createAccount);
     await tester.tap(createAccount);
     await tester.pumpAndSettle();
     await _captureBoundary(boundaryKey, screenshotDir, '02_register.png');
 
-    // Return to Login and enter Preview Mode
+    // Return to Login and sign in
     await tester.pageBack();
     await tester.pumpAndSettle();
-    final previewBtn = find.text('Explore App in Local Preview Mode');
-    await tester.ensureVisible(previewBtn);
-    await tester.tap(previewBtn);
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'University Email'),
+      'mostafa.karam@university.edu',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Password'),
+      'SmartCampus2026',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign In'));
     // Allow live Open-Meteo HTTPS request to complete
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();

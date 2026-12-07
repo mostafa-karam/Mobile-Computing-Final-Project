@@ -130,22 +130,26 @@ This guide explains step by step how to connect the Smart Campus Flutter applica
 
 ---
 
-## 4. Link Your Flutter App Using FlutterFire CLI
+## 4. Link Your Flutter App (Zero Keys in Git)
 
-From the repository root, run:
+By default, [`lib/firebase_options.dart`](../lib/firebase_options.dart) reads Firebase values via `--dart-define-from-file` so **zero API keys or app IDs are stored in version control**:
+
+1. Copy [`firebase_env.example.json`](../firebase_env.example.json) to `firebase_env.json` (which is gitignored) and fill in your Firebase Web & Android app configuration.
+2. Run the app locally with:
+   ```bash
+   flutter run -d chrome --dart-define-from-file=firebase_env.json
+   ```
+   *(Or press **F5** in VS Code using the pre-configured `.vscode/launch.json`.)*
+3. On Android, place `google-services.json` in `android/app/google-services.json` (also gitignored; pre-wired in `android/app/build.gradle.kts` when present).
+
+Alternatively, you may overwrite `lib/firebase_options.dart` locally with:
 
 ```bash
 firebase login
 flutterfire configure
 ```
 
-Select your Firebase project and target platforms (`android`, `web`, `windows` as needed).  
-`flutterfire configure` will automatically:
-- Generate `lib/firebase_options.dart` with your real `DefaultFirebaseOptions`.
-- Download `android/app/google-services.json` (excluded from Git via `.gitignore`).
-- Configure the Google Services Gradle plugin in `android/app/build.gradle.kts` and `android/settings.gradle.kts` (already pre-wired conditionally when `google-services.json` is present, with `minSdk >= 23`).
-
-> **Zero manual Dart edits needed:** `FirebaseBootstrap.initialize()` in `lib/services/firebase_bootstrap.dart` automatically detects the generated `DefaultFirebaseOptions.currentPlatform` as soon as `flutterfire configure` replaces the placeholder `lib/firebase_options.dart`.
+> **Zero manual Dart edits needed:** `FirebaseBootstrap.initialize()` in `lib/services/firebase_bootstrap.dart` automatically detects `DefaultFirebaseOptions.currentPlatform` whenever either `--dart-define-from-file=firebase_env.json` is passed or `flutterfire configure` is run.
 
 ---
 
